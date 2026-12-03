@@ -31,9 +31,9 @@ The gate sequence is: format (`dart format`), lint (`dart analyze --fatal-infos`
 | `test/fixtures/` | Optional fixtures and golden files used by tests. |
 | `scripts/` | The single definition of the quality gates (`check.dart`) and the factory's dependency tool. |
 | `docs/` | Architecture, decisions (ADRs), testing, security, project record, stack. |
-| `fabrica.json` | Install and check commands used by the factory and CI. |
+| `fabrica.json` | Install and check commands used by the factory and local validation. |
 | `docs-manifest.json` | Documentation files the docs gate requires. |
-| `.github/` | CI wrapper and Dependabot configuration. |
+| `.github/` | Dependabot configuration (no GitHub Actions; validated locally). |
 
 ## Conventions
 
