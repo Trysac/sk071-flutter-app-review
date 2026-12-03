@@ -1,0 +1,16 @@
+# The package and its tools. Factory-owned file: agents must not edit it; `dart run scripts/add_dependency.dart` adds a
+# dependency and pubspec.lock pins every package with its SHA-256 (installs run `dart pub get --enforce-lockfile`).
+name: trysac_flutter_app_review
+description: "Review Flutter code: widget composition, setState scope, lazy lists, controller disposal, async context safety and Semantics. Use on Dart widgets and State classes"
+version: 0.1.0
+repository: https://github.com/Trysac/sk071-flutter-app-review
+issue_tracker: https://github.com/Trysac/sk071-flutter-app-review/issues
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  coverage: 1.16.0
+  kiri_check: 1.4.0
+  lints: 6.1.0
+  test: 1.33.0
