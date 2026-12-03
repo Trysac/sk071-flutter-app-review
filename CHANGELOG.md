@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added the `flutter-review` CLI (rules SK071-R01 to SK071-R08, JSON and Markdown output, exit codes 0/1/2) with the Lite skill scripts, the Pro pack and usage and rules documentation.
 - Initial project structure from the factory utility template.

@@ -1,54 +1,62 @@
-# flutter-app-review
+# trysac_flutter_app_review
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk071-flutter-app-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk071-flutter-app-review/actions/workflows/ci.yml)
-
-Review Flutter code: widget composition, setState scope, lazy lists, controller disposal, async context safety and Semantics. Use on Dart widgets and State classes
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Deterministic review of Flutter code from the command line: lazy lists, controller disposal, async context safety, Semantics and `setState` scope. It uses its own tokenizer, never runs Flutter or your code, uses no network and reads no environment variables.
 
 ## Install
 
-```sh
-dart pub add trysac_flutter_app_review
+Requires Dart 3.14 or newer. From a clone of the repository:
+
+```
+dart pub get
+dart run lib/flutter_review_cli.dart --help
 ```
 
-Until it is published on pub.dev, depend on a release tag in `pubspec.yaml`:
-
-```yaml
-dependencies:
-  trysac_flutter_app_review:
-    git:
-      url: https://github.com/Trysac/sk071-flutter-app-review.git
-      ref: v0.1.0
-```
-
-Requires Dart 3.14 or newer. No dependencies outside the Dart SDK.
+The command is `flutter-review check <path>`; its entry point is `lib/flutter_review_cli.dart`. The `skill/flutter-app-review/` folder holds the Lite agent skill, which works without Dart.
 
 ## Usage
+
+Given `home.dart`:
+
+```dart
+Widget build(BuildContext context) {
+  return Column(children: [
+    IconButton(icon: Icon(Icons.add), onPressed: add),
+  ]);
+}
+```
+
+Run:
+
+```
+dart run lib/flutter_review_cli.dart check home.dart --format md
+```
+
+Output:
+
+```
+# flutter-review report
+
+Findings: 1 (error: 0, warning: 1, info: 0)
+
+- **SK071-R06** [warning] `home.dart:3` IconButton has no tooltip; add a tooltip so screen readers can announce the action.
+```
+
+Options: `--format json|md` (default `json`) and `--min-severity error|warning|info`. Rules SK071-R01 to SK071-R08 are described in `docs/rules.md`; commands and flags in `docs/usage.md`.
+
+As a library:
 
 ```dart
 import 'package:trysac_flutter_app_review/trysac_flutter_app_review.dart';
 
-void main() {
-  // normalize trims surrounding whitespace and lower-cases the text.
-  print(normalize('  Hello World ')); // hello world
-
-  // Blank input is rejected explicitly instead of returning an empty string.
-  normalize('   '); // throws BlankInputError ("input is blank")
-}
+final findings = analyzeSource('IconButton(onPressed: f)', file: 'home.dart');
 ```
 
-## Documentation
+## Exit codes
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+- `0`: no findings.
+- `1`: findings.
+- `2`: usage error (unknown option, missing path, path that is not a `.dart` file or directory).
 
 ## License
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+MIT.

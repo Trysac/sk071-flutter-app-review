@@ -1,0 +1,42 @@
+// Inert sample, never executed: every construct below is a deliberate review finding.
+import 'package:flutter/material.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _name = TextEditingController();
+  StreamSubscription<int>? _sub;
+
+  void bump() {
+    setState(() {});
+  }
+
+  Future<void> save() async {
+    await Future<void>.delayed(Duration.zero);
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            ListView(
+              shrinkWrap: true,
+              children: items.map((e) => Text(e)).toList(),
+            ),
+            IconButton(icon: Icon(Icons.add), onPressed: save),
+            Image.asset('a.png'),
+            GestureDetector(onTap: save, child: Text('x')),
+          ],
+        ),
+      ),
+    );
+  }
+}

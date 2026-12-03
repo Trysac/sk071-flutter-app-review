@@ -1,0 +1,37 @@
+// Inert sample, never executed. Patterns in comments, such as ListView(children: items.map(f).toList()), are ignored.
+import 'package:flutter/material.dart';
+
+class CleanScreenState extends State<CleanScreen> {
+  final TextEditingController _name = TextEditingController();
+  StreamSubscription<int>? _sub;
+  final String label = 'IconButton( and GestureDetector( inside a string';
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    await Future<void>.delayed(Duration.zero);
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ListView.builder(itemBuilder: (context, i) => Text('item')),
+        IconButton(tooltip: 'Add', icon: Icon(Icons.add), onPressed: save),
+        Image.asset('a.png', semanticLabel: 'Logo'),
+        Semantics(
+          label: 'Open',
+          button: true,
+          child: GestureDetector(onTap: save, child: Text('x')),
+        ),
+      ],
+    );
+  }
+}
