@@ -13,6 +13,10 @@ dart run lib/flutter_review_cli.dart --help
 
 The command is `flutter-review check <path>`; its entry point is `lib/flutter_review_cli.dart`. The `skill/flutter-app-review/` folder holds the Lite agent skill, which works without Dart.
 
+## Use it in an agent
+
+To use it in an agent, copy the folder `skill/flutter-app-review/` to where it looks for skills (Claude Code: `~/.claude/skills/`), start a new session and ask for the task ("Review this widget.") or call `/flutter-app-review`.
+
 ## Usage
 
 Given `home.dart`:
