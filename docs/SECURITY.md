@@ -7,7 +7,7 @@ The Dart package `trysac_flutter_app_review` is a pure library without I/O. The 
 - **Supply chain**: a compromised package or CI action. Mitigation: Dart SDK libraries only, every
   package pinned with its SHA-256 by the committed `pubspec.lock` (installs run
   `dart pub get --enforce-lockfile`), pub.dev's security advisories and OSV-Scanner over
-  `pubspec.lock` in the gates, Dependabot weekly updates, actions pinned by commit SHA, minimal
+  `pubspec.lock` in the gates, actions pinned by commit SHA, minimal
   workflow permissions.
 - **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
   and in CI; `.env` files and pub credentials are never committed.
